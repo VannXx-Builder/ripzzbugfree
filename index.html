@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoroaster v1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); }
+        .purple-glow { box-shadow: 0 0 25px rgba(168, 85, 247, 0.6); }
+        .input-focus:focus { box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3); }
+        .bg-grid {
+            background-image: 
+                linear-gradient(rgba(168, 85, 247, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.08) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen bg-grid overflow-hidden">
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center justify-center w-28 h-28 rounded-2xl bg-gradient-to-br from-purple-600 to-violet-600 p-1 purple-glow mb-6">
+                    <div class="w-full h-full bg-black rounded-xl flex items-center justify-center">
+                        <span class="text-5xl font-black tracking-tighter text-purple-400">DX</span>
+                    </div>
+                </div>
+                <h1 class="text-3xl font-bold text-purple-400">Zoroaster v1</h1>
+                <p class="text-purple-300 mt-2 text-lg">Selamat Datang</p>
+                <p class="text-zinc-400 text-sm mt-1">Masuk untuk melanjutkan</p>
+            </div>
+
+            <div class="glass rounded-3xl p-8 border border-purple-500/30">
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-purple-300 text-sm font-medium mb-1.5 block">Kredensial Akun</label>
+                        <div class="relative">
+                            <div class="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400">👤</div>
+                            <input id="username" type="text" placeholder="Username" 
+                                   class="input-focus w-full bg-zinc-900 border border-purple-500/30 rounded-2xl py-4 pl-12 pr-4 text-white placeholder-zinc-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="relative">
+                            <div class="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400">🔒</div>
+                            <input id="password" type="password" placeholder="Password"
+                                   class="input-focus w-full bg-zinc-900 border border-purple-500/30 rounded-2xl py-4 pl-12 pr-4 text-white placeholder-zinc-500">
+                            <button onclick="togglePassword()" class="absolute right-4 top-1/2 -translate-y-1/2 text-purple-400">👁️</button>
+                        </div>
+                    </div>
+
+                    <button onclick="login()" 
+                            class="w-full bg-gradient-to-r from-purple-600 to-violet-600 py-4 rounded-2xl font-semibold text-lg flex items-center justify-center gap-3 active:scale-95">
+                        Masuk <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard-screen" class="hidden min-h-screen bg-black">
+        <div class="bg-zinc-950 border-b border-purple-500/30 px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button onclick="logout()" class="text-purple-400"><i class="fas fa-bars text-2xl"></i></button>
+                <div>
+                    <p class="text-sm font-medium">Halo, <span id="username-display" class="text-purple-400"></span> 👋</p>
+                    <p class="text-xs text-emerald-400">MEMBER • Exp: +77676+9987-0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 space-y-4 pb-24">
+            <!-- Banner -->
+            <div class="relative rounded-3xl overflow-hidden h-44 border border-purple-500/30">
+                <img src="https://picsum.photos/id/1015/800/400" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+                <div class="absolute bottom-6 left-6">
+                    <h2 class="text-3xl font-bold">君の名は。</h2>
+                </div>
+            </div>
+
+            <!-- Nomor Target -->
+            <div class="glass rounded-3xl p-5">
+                <div class="flex items-center gap-2 text-purple-300 mb-2">
+                    <i class="fas fa-phone"></i>
+                    <span class="text-sm font-medium">Nomor Target</span>
+                </div>
+                <input id="target-number" type="tel" placeholder="+628xxxxxxxxxx" 
+                       class="w-full bg-zinc-900 border border-purple-500/30 rounded-2xl py-4 px-5">
+            </div>
+
+            <!-- Pilih Bug (Baru) -->
+            <div class="glass rounded-3xl p-5">
+                <div class="flex items-center gap-2 text-purple-300 mb-3">
+                    <i class="fas fa-bug"></i>
+                    <span class="text-sm font-medium">Pilih Bug</span>
+                </div>
+                
+                <select id="bug-select" 
+                        class="w-full bg-zinc-900 border border-purple-500/30 rounded-2xl py-4 px-5 text-white outline-none">
+                    <option value="invisible">Delay ah ah💦</option>
+                    <option value="hard">Delay Hard ☠️</option>
+                    <option value="force">Force Close 🧩</option>
+                    <option value="kenon">Kenon Permanen 💫</option>
+                </select>
+            </div>
+
+            <!-- Sender Type -->
+            <div class="glass rounded-3xl p-5">
+                <div class="grid grid-cols-2 gap-3">
+                    <div onclick="selectSender(this)" class="sender-option border border-purple-500/30 rounded-2xl p-4 text-center cursor-pointer bg-zinc-900">
+                        <div class="text-4xl mb-2"> 🔒🌐🔒 </div>
+                        <div class="font-semibold"> 🔒Global🔒 </div>
+                    </div>
+                    <div onclick="selectSender(this)" class="sender-option border-2 border-emerald-500 bg-emerald-950/50 rounded-2xl p-4 text-center cursor-pointer">
+                        <div class="text-4xl mb-2">🛡️✅ </div>
+                        <div class="font-semibold text-emerald-400"> Private🔓</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATTACK BUTTON -->
+            <button onclick="sendAttack()" 
+                    class="w-full mt-6 bg-gradient-to-r from-purple-600 via-violet-600 to-fuchsia-600 py-6 rounded-3xl font-bold text-xl flex items-center justify-center gap-3 active:scale-95">
+                <i class="fas fa-rocket"></i>
+                KIRIM BUG ATTACK
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_USER = "ripzzy";
+        const CORRECT_PASS = "Zoroaster v1";
+
+        function togglePassword() {
+            const pass = document.getElementById('password');
+            pass.type = pass.type === "password" ? "text" : "password";
+        }
+
+        function login() {
+            const user = document.getElementById('username').value.trim().toLowerCase();
+            const pass = document.getElementById('password').value.trim();
+
+            if (user === CORRECT_USER && pass === CORRECT_PASS) {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('dashboard-screen').classList.remove('hidden');
+                document.getElementById('username-display').textContent = user;
+            } else {
+                alert("❌ Username atau Password salah!\n\nPeringatan⚠️: Salah lewat 3 kali siap siap data lu ilang semua");
+            }
+        }
+
+        function logout() {
+            if (confirm("Keluar?")) location.reload();
+        }
+
+        function selectSender(el) {
+            document.querySelectorAll('.sender-option').forEach(e => {
+                e.classList.remove('border-emerald-500', 'bg-emerald-950/50');
+                e.classList.add('border-purple-500/30', 'bg-zinc-900');
+            });
+            el.classList.add('border-emerald-500', 'bg-emerald-950/50');
+        }
+
+        function sendAttack() {
+            const target = document.getElementById('target-number').value.trim();
+            const bug = document.getElementById('bug-select').options[document.getElementById('bug-select').selectedIndex].text;
+            
+            if (!target) return alert("Masukkan nomor target!");
+            
+            alert(`🚀 ${bug} dikirim ke ${target}\n\n Bug Telah dikirimkan.....✅🧩`);
+        }
+
+        // Enter key login
+        document.getElementById('password').addEventListener('keypress', e => {
+            if (e.key === "Enter") login();
+        });
+    </script>
+</body>
+</html>
